@@ -1,0 +1,89 @@
+Running on nodes: orchard-flame-[27,13]
+Job ID: 52751
+GPUs per node: 8
+CPUs per task/node: 96
+--------------------
+Head Node: orchard-flame-27
+Head Node IP: 10.16.0.108
+Worker Nodes: orchard-flame-13
+--------------------
+Starting Ray head node on orchard-flame-27...
+Ray head node PID: 783558
+Starting Ray worker nodes...
+Starting worker on orchard-flame-13
+Ray worker PIDs: 783994
+Waiting for cluster to form completely...
+2025-09-01 22:07:57,793	INFO usage_lib.py:467 -- Usage stats collection is enabled by default without user confirmation because this terminal is detected to be non-interactive. To disable this, add `--disable-usage-stats` to the command that starts the cluster, or run the following command: `ray disable-usage-stats` before starting the cluster. See https://docs.ray.io/en/master/cluster/usage-stats.html for more details.
+2025-09-01 22:07:57,794	INFO scripts.py:913 -- [37mLocal node IP[39m: [1m10.16.0.108[22m
+2025-09-01 22:08:02,840	SUCC scripts.py:949 -- [32m--------------------[39m
+2025-09-01 22:08:02,841	SUCC scripts.py:950 -- [32mRay runtime started.[39m
+2025-09-01 22:08:02,841	SUCC scripts.py:951 -- [32m--------------------[39m
+2025-09-01 22:08:02,841	INFO scripts.py:953 -- [36mNext steps[39m
+2025-09-01 22:08:02,841	INFO scripts.py:956 -- To add another node to this Ray cluster, run
+2025-09-01 22:08:02,841	INFO scripts.py:959 -- [1m  ray start --address='10.16.0.108:6379'[22m
+2025-09-01 22:08:02,841	INFO scripts.py:968 -- To connect to this Ray cluster:
+2025-09-01 22:08:02,841	INFO scripts.py:970 -- [35mimport[39m[26m ray
+2025-09-01 22:08:02,841	INFO scripts.py:971 -- ray[35m.[39m[26minit(_node_ip_address[35m=[39m[26m[33m'10.16.0.108'[39m[26m)
+2025-09-01 22:08:02,841	INFO scripts.py:983 -- To submit a Ray job using the Ray Jobs CLI:
+2025-09-01 22:08:02,841	INFO scripts.py:984 -- [1m  RAY_ADDRESS='http://10.16.0.108:8265' ray job submit --working-dir . -- python my_script.py[22m
+2025-09-01 22:08:02,841	INFO scripts.py:993 -- See https://docs.ray.io/en/latest/cluster/running-applications/job-submission/index.html 
+2025-09-01 22:08:02,841	INFO scripts.py:997 -- for more information on submitting Ray jobs to the Ray cluster.
+2025-09-01 22:08:02,841	INFO scripts.py:1002 -- To terminate the Ray runtime, run
+2025-09-01 22:08:02,841	INFO scripts.py:1003 -- [1m  ray stop[22m
+2025-09-01 22:08:02,841	INFO scripts.py:1006 -- To view the status of the cluster, use
+2025-09-01 22:08:02,841	INFO scripts.py:1007 --   [1mray status[22m[26m
+2025-09-01 22:08:02,841	INFO scripts.py:1011 -- To monitor and debug Ray, view the dashboard at 
+2025-09-01 22:08:02,841	INFO scripts.py:1012 --   [1m10.16.0.108:8265[22m[26m
+2025-09-01 22:08:02,841	INFO scripts.py:1019 -- [4mIf connection to the dashboard fails, check your firewall settings and network configuration.[24m
+2025-09-01 22:08:02,841	INFO scripts.py:1123 -- [36m[1m--block[22m[39m
+2025-09-01 22:08:02,841	INFO scripts.py:1124 -- This command will now block forever until terminated by a signal.
+2025-09-01 22:08:02,841	INFO scripts.py:1127 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+2025-09-01 22:08:05,449	INFO scripts.py:1094 -- [37mLocal node IP[39m: [1m10.16.0.72[22m
+2025-09-01 22:08:06,889	SUCC scripts.py:1110 -- [32m--------------------[39m
+2025-09-01 22:08:06,889	SUCC scripts.py:1111 -- [32mRay runtime started.[39m
+2025-09-01 22:08:06,889	SUCC scripts.py:1112 -- [32m--------------------[39m
+2025-09-01 22:08:06,889	INFO scripts.py:1114 -- To terminate the Ray runtime, run
+2025-09-01 22:08:06,889	INFO scripts.py:1115 -- [1m  ray stop[22m
+2025-09-01 22:08:06,890	INFO scripts.py:1123 -- [36m[1m--block[22m[39m
+2025-09-01 22:08:06,890	INFO scripts.py:1124 -- This command will now block forever until terminated by a signal.
+2025-09-01 22:08:06,890	INFO scripts.py:1127 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+Checking Ray cluster status...
+======== Autoscaler status: 2025-09-01 22:08:19.096904 ========
+Node status
+---------------------------------------------------------------
+Active:
+ 1 node_4e2919ec460d39c49daf921f1b1872c1c183fd83f0514a27c6692144
+ 1 node_e33488be804261a5b92818f0c2fbbb2ae823b19ca023bec0fa2ecba5
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 0.0/192.0 CPU
+ 0.0/16.0 GPU
+ 0B/3.23TiB memory
+ 0B/372.53GiB object_store_memory
+
+Total Constraints:
+ (no request_resources() constraints)
+Total Demands:
+ (no resource demands)
+Submitting Ray job: /home/myang4/e3/scripts/grpo/grpo_16k.sh from /home/myang4/e3
+2025-09-01 22:08:29,837	INFO cli.py:41 -- [37mJob submission server address[39m: [1mhttp://10.16.0.108:8265[22m
+2025-09-01 22:08:32,029	SUCC cli.py:65 -- [32m-------------------------------------------------------[39m
+2025-09-01 22:08:32,029	SUCC cli.py:66 -- [32mJob 'raysubmit_2NyufQ3VqDywNzKj' submitted successfully[39m
+2025-09-01 22:08:32,029	SUCC cli.py:67 -- [32m-------------------------------------------------------[39m
+2025-09-01 22:08:32,029	INFO cli.py:291 -- [36mNext steps[39m
+2025-09-01 22:08:32,029	INFO cli.py:292 -- Query the logs of the job:
+2025-09-01 22:08:32,029	INFO cli.py:294 -- [1mray job logs raysubmit_2NyufQ3VqDywNzKj[22m
+2025-09-01 22:08:32,029	INFO cli.py:296 -- Query the status of the job:
+2025-09-01 22:08:32,029	INFO cli.py:298 -- [1mray job status raysubmit_2NyufQ3VqDywNzKj[22m
+2025-09-01 22:08:32,029	INFO cli.py:300 -- Request the job to be stopped:
+2025-09-01 22:08:32,029	INFO cli.py:302 -- [1mray job stop raysubmit_2NyufQ3VqDywNzKj[22m
+Ray job submission command executed successfully (exit status 0).
+Use 'ray job list' or the dashboard http://10.16.0.108:8265 to check job status.
+Ray cluster is running.
+Slurm job will remain active until Ray processes finish or time limit is reached.

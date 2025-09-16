@@ -10,17 +10,24 @@ if __name__ == '__main__':
     parser.add_argument('--local_dir', default='/project/flame/asetlur/data')
     parser.add_argument('--remote_dir', default='d1shs0ap/math')
     parser.add_argument('--split', default=['train'], nargs='+')
+    parser.add_argument('--name')
     
 
     args = parser.parse_args()
 
+    # other_dataset = load_dataset("d1shs0ap/e3-math-medhard-zero-accuracy", split="train")
+    # other_dataset = other_dataset.filter(lambda row: row["gemini_solution_reward"] == 1 and row["math_verify_difficulty"] == 1/32)
+    # other_dataset = other_dataset.select(range(5))
+
     datasets_to_load = args.split
+    # datasets = [other_dataset]
     datasets = []
 
     for dataset_name in datasets_to_load:
         datasets.append(load_dataset(args.remote_dir, split=dataset_name))
 
     dataset = concatenate_datasets(datasets)
+    dataset = dataset.filter(lambda row: row["gemini_solution_reward"] == 1)
         
     print(f"Loaded dataset with {len(dataset)} examples.")
 
@@ -34,22 +41,11 @@ if __name__ == '__main__':
             Function that processes individual dataset examples
         """
         def process_fn(example: Dict[str, Any], idx: int) -> Optional[Dict[str, Any]]:
-            question = example.pop('problem')
-            instruction = "Let's think step by step and output the final answer within \\boxed{}."
-            question = f"{question} {instruction}"
-            answer = example.pop('answer')
-
             data = {
                 "data_source": "",
-                "prompt": [{
-                    "role": "user",
-                    "content": question
-                }],
+                "prompt": example['prompt'],
                 "ability": "math",
-                "reward_model": {
-                    "style": "rule",
-                    "ground_truth": answer
-                },
+                "reward_model": example['reward_model'],
                 "extra_info": {
                     'split': split,
                     'index': idx
@@ -60,4 +56,4 @@ if __name__ == '__main__':
     
     dataset = dataset.map(function=make_map_fn(args.split), with_indices=True)
 
-    dataset.to_parquet(os.path.join(args.local_dir, f'{"_".join(args.split)}.parquet'))
+    dataset.to_parquet(os.path.join(args.local_dir, f'{args.name}.parquet'))

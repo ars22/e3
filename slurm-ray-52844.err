@@ -1,0 +1,14 @@
+[2025-09-03 15:26:34,684 W 44926 44926] global_state_accessor.cc:435: Retrying to get node with node ID 90f27a15814b08dd39cedfa56e8b4350ccbfca67b95157343db26c52
+[2025-09-03 15:26:35,685 W 44926 44926] global_state_accessor.cc:435: Retrying to get node with node ID 90f27a15814b08dd39cedfa56e8b4350ccbfca67b95157343db26c52
+2025-09-03 15:26:53,813	INFO dashboard_sdk.py:338 -- Uploading package gcs://_ray_pkg_0ec916114b10580b.zip.
+2025-09-03 15:26:53,815	INFO packaging.py:588 -- Creating a file package for local module '/home/myang4/e3'.
+/var/spool/slurmd/job52844/slurm_script: line 119: [: -ne: unary operator expected
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 52844.2 ON orchard-flame-29 CANCELLED AT 2025-09-03T18:21:02 ***
+srun: got SIGCONT
+srun: got SIGCONT
+slurmstepd: error: *** STEP 52844.1 ON orchard-flame-26 CANCELLED AT 2025-09-03T18:21:02 ***
+slurmstepd: error: *** JOB 52844 ON orchard-flame-26 CANCELLED AT 2025-09-03T18:21:02 ***
+srun: forcing job termination
+srun: forcing job termination

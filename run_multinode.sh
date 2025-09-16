@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=ray-multi
 #SBATCH --partition=flame # Or your desired partition
-#SBATCH --nodes=4           # Request exactly 2 nodes
+#SBATCH --nodes=2           # Request exactly 2 nodes
 #SBATCH --ntasks-per-node=1 # Run one main task per node (for ray start)
 #SBATCH --gres=gpu:8        # 8 GPUs per node
 #SBATCH --cpus-per-task=96  # 16 CPUs per node (ensure nodes have this many cores available)
@@ -9,7 +9,8 @@
 #SBATCH --time=47:59:00
 #SBATCH --output=slurm-ray-%j.out
 #SBATCH --error=slurm-ray-%j.err  # Good practice for separate error logs
-#SBATCH --qos=flame-t2_g1_qos
+#SBATCH --qos=flame-64gpu_qos
+#SBATCH --exclude=orchard-flame-4
 #SBATCH --account=aviralku
 
 
@@ -20,12 +21,16 @@
 RAY_PORT=6379            # Default Ray port 6379
 RAY_DASHBOARD_PORT=8265 # Default Ray dashboard port 8265
 # Define the absolute path to the working directory for the job
-JOB_WORKING_DIR="/home/asetlur/math-curriculum"
+JOB_WORKING_DIR="/home/myang4/e3"
 # Define the script to run *relative to the working directory*
-JOB_SCRIPT_NAME="$JOB_WORKING_DIR/scripts/grpo/grpo_16k.sh"
+JOB_SCRIPT_NAME="$JOB_WORKING_DIR/scripts/grpo/grpo_16k_base.sh"
+
 # JOB_SCRIPT_NAME="$JOB_WORKING_DIR/scripts/eval.sh"
 # JOB_SCRIPT_NAME="$JOB_WORKING_DIR/scripts/grpo/grpo_24k.sh"
 # JOB_SCRIPT_NAME="$JOB_WORKING_DIR/scripts/grpo/grpo_32k.sh"
+
+export TRITON_CACHE_DIR=/tmp/triton_cache
+mkdir -p $TRITON_CACHE_DIR
 
 # --- Setup ---
 echo "Running on nodes: $SLURM_JOB_NODELIST"
@@ -60,7 +65,7 @@ echo "Starting Ray head node on $head_node..."
 # Use SLURM_CPUS_PER_TASK and SLURM_GPUS_ON_NODE which Slurm should set based on --cpus-per-task and --gres
 # Note: --gres=gpu:8 with --ntasks-per-node=1 should result in SLURM_GPUS_ON_NODE=8
 srun --export=ALL --nodes=1 --ntasks=1 -w "$head_node" \
-    /project/flame/asetlur/miniconda3/envs/verl/bin/ray start --head --node-ip-address="$head_node_ip" --port=$RAY_PORT --dashboard-host=0.0.0.0 --dashboard-port=$RAY_DASHBOARD_PORT \
+    /project/flame/myang4/miniconda3/envs/verl/bin/ray start --head --node-ip-address="$head_node_ip" --port=$RAY_PORT --dashboard-host=0.0.0.0 --dashboard-port=$RAY_DASHBOARD_PORT \
     --num-cpus=$SLURM_CPUS_PER_TASK --num-gpus=$SLURM_GPUS_ON_NODE \
     --block &
 head_pid=$! # Store PID if needed for explicit kill later (optional)
@@ -73,7 +78,7 @@ worker_pids=()
 for worker_node in "${worker_nodes[@]}"; do
     echo "Starting worker on $worker_node"
     srun --export=ALL --nodes=1 --ntasks=1 -w "$worker_node" \
-        /project/flame/asetlur/miniconda3/envs/verl/bin/ray start --address="$head_node_ip:$RAY_PORT" \
+        /project/flame/myang4/miniconda3/envs/verl/bin/ray start --address="$head_node_ip:$RAY_PORT" \
         --num-cpus=$SLURM_CPUS_PER_TASK --num-gpus=$SLURM_GPUS_ON_NODE \
         --block &
     worker_pids+=($!) # Store worker PIDs (optional)
@@ -89,7 +94,7 @@ sleep 20 # Increased sleep time, adjust as needed
 # --- Optional: Check Cluster Status ---
 echo "Checking Ray cluster status..."
 # Run status check directly, as srun might still fail here if nodes are busy initializing
-/project/flame/asetlur/miniconda3/envs/verl/bin/ray status || echo "WARNING: Ray status check failed or cluster not fully ready yet."
+/project/flame/myang4/miniconda3/envs/verl/bin/ray status || echo "WARNING: Ray status check failed or cluster not fully ready yet."
 sleep 5
 
 # --- Submit Ray Job ---
@@ -105,7 +110,7 @@ echo "Submitting Ray job: $JOB_SCRIPT_NAME from $JOB_WORKING_DIR"
 # job_submit_status=$(srun --export=ALL --nodes=1 --ntasks=1 -w "$head_node" \
 #     /project/flame/asetlur/miniconda3/envs/verl/bin/ray job submit --address="http://127.0.0.1:8265"  --no-wait --runtime-env $JOB_WORKING_DIR/runtime_env.yaml sh -c "cd $JOB_WORKING_DIR && exec bash $JOB_SCRIPT_NAME")
 
-/project/flame/asetlur/miniconda3/envs/verl/bin/ray job submit --address="http://$head_node_ip:$RAY_DASHBOARD_PORT" \
+/project/flame/myang4/miniconda3/envs/verl/bin/ray job submit --address="http://$head_node_ip:$RAY_DASHBOARD_PORT" \
   --no-wait \
   --runtime-env $JOB_WORKING_DIR/runtime_env.yaml \
   -- sh -c "exec bash $JOB_SCRIPT_NAME"

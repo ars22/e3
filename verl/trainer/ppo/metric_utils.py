@@ -173,6 +173,8 @@ def compute_data_metrics(batch: DataProto, use_critic: bool = True, experiment_n
     incorrect_lengths_by_difficulty = defaultdict(list)
     rewards_by_difficulty = defaultdict(list)
     zero_advantage_ratio_by_difficulty = defaultdict(list)
+    zero_advantage_and_reward_0_ratio_by_difficulty = defaultdict(list)
+    zero_advantage_and_reward_1_ratio_by_difficulty = defaultdict(list)
 
     if 'level' not in batch.non_tensor_batch:
         diffulties = []
@@ -203,6 +205,8 @@ def compute_data_metrics(batch: DataProto, use_critic: bool = True, experiment_n
             incorrect_verifications_by_difficulty[difficulty].append(v_cnt)
     
         zero_advantage_ratio_by_difficulty[difficulty].append(adv[0] == 0.)
+        zero_advantage_and_reward_0_ratio_by_difficulty[difficulty].append(adv[0] == 0. and binary_reward == 0)
+        zero_advantage_and_reward_1_ratio_by_difficulty[difficulty].append(adv[0] == 0. and binary_reward == 1)
 
     for difficulty in rewards_by_difficulty:
         mean_reward = np.mean(rewards_by_difficulty[difficulty])
@@ -234,6 +238,8 @@ def compute_data_metrics(batch: DataProto, use_critic: bool = True, experiment_n
         metrics[f'difficulty/verification/{difficulty}'] = mean_v_cnt
 
         metrics[f'difficulty/zero_advantage_ratio/{difficulty}'] = np.mean(zero_advantage_ratio_by_difficulty[difficulty])
+        metrics[f'difficulty/zero_advantage_and_reward_0_ratio/{difficulty}'] = np.mean(zero_advantage_and_reward_0_ratio_by_difficulty[difficulty])
+        metrics[f'difficulty/zero_advantage_and_reward_1_ratio/{difficulty}'] = np.mean(zero_advantage_and_reward_1_ratio_by_difficulty[difficulty])
 
     if (global_steps - 1) % test_freq == 0:
         # advantage histograms
